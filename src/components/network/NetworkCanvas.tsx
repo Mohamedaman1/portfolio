@@ -24,6 +24,7 @@ export interface NetworkHandle {
 }
 
 interface Props {
+  ar?: boolean;
   graph: Graph;
   selectedId: string | null;
   onSelect(id: string | null): void;
@@ -160,7 +161,7 @@ const NetworkCanvas = forwardRef<NetworkHandle, Props>(function NetworkCanvas(pr
     const cx0 = world.w / 2;
     const cy0 = world.h / 2;
     const pad = (): Padding =>
-      vp.w < 720 ? { t: 138, r: 6, b: 50, l: 6 } : { t: 64, r: 24, b: 52, l: 24 };
+      vp.w < 720 ? { t: 24, r: 12, b: 52, l: 12 } : { t: 64, r: 24, b: 52, l: 24 };
     const rs = () => clamp(Math.sqrt(cam.k / 0.72), 0.72, 1.5);
     const setCam = (c: Camera) => {
       cam = travelling ? c : clampPan(c, vp, world);
@@ -499,7 +500,7 @@ const NetworkCanvas = forwardRef<NetworkHandle, Props>(function NetworkCanvas(pr
         ctx.lineWidth = 3.5;
         ctx.lineJoin = 'round';
         if (n.kind === 'hub') {
-          ctx.font = `600 ${vp.w < 720 ? 10 : 11}px ${MONO}`;
+          ctx.font = `600 ${vp.w < 720 ? 10 : 11}px ${live.current.ar ? '"Cairo Variable", sans-serif' : MONO}`;
           if (hasSpacing) ctx.letterSpacing = '1.4px';
           ctx.textAlign = 'center';
           ctx.fillStyle = fill;
@@ -507,7 +508,7 @@ const NetworkCanvas = forwardRef<NetworkHandle, Props>(function NetworkCanvas(pr
           ctx.strokeText(text, x, y + r + 24 + cg * 5);
           ctx.fillText(text, x, y + r + 24 + cg * 5);
         } else {
-          ctx.font = `${n.kind === 'skill' ? 400 : 500} ${n.kind === 'skill' ? 9.5 : 10.5}px ${MONO}`;
+          ctx.font = `${n.kind === 'skill' ? 400 : 500} ${n.kind === 'skill' ? 9.5 : 10.5}px ${live.current.ar ? '"Cairo Variable", sans-serif' : MONO}`;
           if (hasSpacing) ctx.letterSpacing = '0.3px';
           ctx.textAlign = n.labelLeft ? 'right' : 'left';
           ctx.fillStyle = isActive
@@ -546,7 +547,9 @@ const NetworkCanvas = forwardRef<NetworkHandle, Props>(function NetworkCanvas(pr
       if (i >= 0) {
         const n = nodes[i];
         (tip.firstElementChild as HTMLElement).textContent = n.label;
-        (tip.lastElementChild as HTMLElement).textContent = KIND_LABEL[n.kind];
+        (tip.lastElementChild as HTMLElement).textContent = live.current.ar
+          ? { hub:'مجال',project:'مشروع',concept:'فكرة',story:'دراسة حالة',skill:'مهارة',decor:'' }[n.kind]
+          : KIND_LABEL[n.kind];
         tip.hidden = false;
       } else tip.hidden = true;
     };
@@ -768,7 +771,7 @@ const NetworkCanvas = forwardRef<NetworkHandle, Props>(function NetworkCanvas(pr
       className="net-canvas"
       tabIndex={0}
       role="application"
-      aria-label="Interactive network of Mohamed Aman's work. Arrow keys pan, plus and minus zoom, zero resets, Escape clears the selection. A full list of nodes is available from the List button."
+      aria-label={props.ar ? "خريطة المشاريع التفاعلية. استخدم الأسهم للتحريك وعلامتي الجمع والطرح للتقريب والتبعيد." : "Interactive network of Mohamed Aman's work. Arrow keys pan, plus and minus zoom, zero resets, Escape clears the selection. A full list of nodes is available from the work directory."}
     >
       <canvas ref={canvasRef} aria-hidden="true" />
       <div ref={tipRef} className="net-tip" role="tooltip" hidden>

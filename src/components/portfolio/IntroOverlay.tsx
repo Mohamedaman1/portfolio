@@ -68,7 +68,7 @@ async function sampleFigure(cols: number): Promise<{ cols: number; rows: number;
  * Opening sequence: scattered network dots gather into Mohamed's portrait (or the MA monogram
  * until the photo is added), hold, then burst outward as the site opens. Any click or key skips it.
  */
-export default function IntroOverlay({ onDone }: { onDone(): void }) {
+export default function IntroOverlay({ onDone, ar }: { onDone(): void; ar: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
   const [leaving, setLeaving] = useState(false);
@@ -219,12 +219,12 @@ export default function IntroOverlay({ onDone }: { onDone(): void }) {
       </div>
       <div className="intro-overlay__bar">
         <p className="micro">
-          {profile.name} <span aria-hidden="true">/</span> {profile.edition}
+          {ar ? 'محمد أمان' : profile.name}
         </p>
         <p className="micro intro-overlay__count" aria-hidden="true">
-          <span ref={countRef}>000</span> — Assembling the network
+          <span ref={countRef}>000</span> — {ar ? 'تكوين الشبكة' : 'Assembling the network'}
         </p>
-        <p className="micro intro-overlay__skip">Click or press any key to skip</p>
+        <p className="micro intro-overlay__skip">{ar ? 'اضغط للتخطي' : 'Click or press any key to skip'}</p>
       </div>
     </div>
   );
