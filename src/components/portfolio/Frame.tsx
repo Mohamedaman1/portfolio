@@ -9,10 +9,10 @@ export function Navigation({ ar }: { ar: boolean }) {
   const home = ar ? '/ar' : '';
   const target = ar ? pathname.slice(3) || '/' : '/ar' + (pathname === '/' ? '' : pathname);
   const links = [
-    ['/work', 'Work', 'المشاريع'],
     ['/#network', 'Project map', 'خريطة المشاريع'],
-    ['/#reel', 'Creative reel', 'الإعلانات'],
     ['/about', 'About', 'عنّي'],
+    ['/work', 'Work', 'المشاريع'],
+    ['/#reel', 'Creative reel', 'الإعلانات'],
     ['/contact', 'Contact', 'تواصل معي'],
   ];
   useEffect(() => {

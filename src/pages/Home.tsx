@@ -213,10 +213,11 @@ export default function Home({ ar = false, introDone }: { ar?: boolean; introDon
   return (
     <div className="edition" ref={root}>
       <Frontispiece ar={ar} />
-      <Filmstrip ar={ar} />
-      <Studio ar={ar} />
-      <Selection ar={ar} />
       <Atlas ar={ar} active={introDone} />
+      <div id="about">
+        <Career ar={ar} />
+      </div>
+      <Selection ar={ar} />
       <section id="impact" className="total">
         <bdi>$2M+</bdi>
         <Link to={(ar ? '/ar' : '') + '/work/three-brands-one-growth-discipline'}>
@@ -241,9 +242,8 @@ export default function Home({ ar = false, introDone }: { ar?: boolean; introDon
         </div>
       </section>
       <Delivery ar={ar} />
-      <div id="about">
-        <Career ar={ar} />
-      </div>
+      <Filmstrip ar={ar} />
+      <Studio ar={ar} />
     </div>
   );
 }
