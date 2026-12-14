@@ -1,25 +1,12 @@
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { EXIT, journey, STOPS } from './journey';
 
-gsap.registerPlugin(ScrollTrigger);
-// Mobile browsers resize the viewport as the address bar hides; do not rebuild the pin for that.
-ScrollTrigger.config({ ignoreMobileResize: true });
-
 export type JourneyMode = 'scroll' | 'step';
 
-/**
- * One GSAP master timeline drives the whole journey: the shared `journey.pos` that the canvas reads
- * (node spread, edge geometry, camera, cluster focus) and the content panels' reveal.
- *
- *  · Normally (desktop and mobile): the exhibition is pinned and the timeline is scrubbed by scroll
- *    (ScrollTrigger pin + scrub); the arrows simply scroll to the next stop.
- *  · Reduced motion: nothing is pinned; the arrows jump the same timeline stop by stop.
- */
+/** Let visitors explore the canvas independently of page scrolling. */
 export function useJourney(root: RefObject<HTMLElement | null>) {
   const [stop, setStop] = useState(0);
-  const [mode, setMode] = useState<JourneyMode>('step');
   const go = useRef<(i: number) => void>(() => {});
 
   useLayoutEffect(() => {
@@ -28,29 +15,12 @@ export function useJourney(root: RefObject<HTMLElement | null>) {
     journey.pos = 0;
     const mm = gsap.matchMedia();
 
-    const build = (scroll: boolean, instant: boolean) => {
-      const touch = window.matchMedia('(pointer: coarse)').matches;
+    mm.add({ any: '(min-width: 0px)', reduced: '(prefers-reduced-motion: reduce)' }, (ctx) => {
+      const instant = ctx.conditions?.reduced;
       const panels = gsap.utils.toArray<HTMLElement>('.jpanel', el);
       const tl = gsap.timeline({
-        paused: !scroll,
-        defaults: { ease: 'none' },
+        paused: true,
         onUpdate: () => setStop(Math.min(STOPS, Math.round(journey.pos))),
-        scrollTrigger: scroll
-          ? {
-              trigger: el,
-              start: () => `top ${el.offsetTop}px`,
-              // phones and tablets get a shorter journey: about one swipe per stop
-              end: () => `+=${Math.round(window.innerHeight * (window.innerWidth <= 1024 ? 0.5 : 0.9) * EXIT)}`,
-              pin: true,
-              scrub: touch ? 0.35 : 0.7,
-              // on touch, a swipe settles on the nearest hub instead of stopping between two
-              snap: touch
-                ? { snapTo: 1 / EXIT, duration: { min: 0.25, max: 0.6 }, delay: 0.08, ease: 'power2.out', directional: true, inertia: false }
-                : undefined,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            }
-          : undefined,
       });
       // 1–4: node spread, edge geometry, camera and cluster focus all read this one value
       tl.to(journey, { pos: EXIT, duration: EXIT }, 0);
@@ -75,41 +45,19 @@ export function useJourney(root: RefObject<HTMLElement | null>) {
       tl.to(el.querySelectorAll('.network__tagline, .legend'), { autoAlpha: 0, duration: 0.3 }, 0.15);
       tl.to(el.querySelectorAll('.network__caption, .network__foot'), { autoAlpha: 0, duration: 0.4 }, STOPS + 0.35);
 
-      if (scroll) {
-        go.current = (i) => {
-          const st = tl.scrollTrigger;
-          if (!st) return;
-          const top = i <= 0 ? 0 : st.start + (st.end - st.start) * (Math.min(i, EXIT) / EXIT);
-          window.scrollTo({ top, behavior: 'smooth' });
-        };
-      } else {
-        go.current = (i) => {
-          gsap.to(tl, {
-            time: Math.max(0, Math.min(STOPS, i)),
-            duration: instant ? 0 : 1.5,
-            ease: 'power2.inOut',
-            overwrite: true,
-          });
-        };
-      }
-      setMode(scroll ? 'scroll' : 'step');
+      go.current = (i) => {
+        gsap.to(tl, {
+          time: Math.max(0, Math.min(STOPS, i)),
+          duration: instant ? 0 : 0.65,
+          ease: 'power2.inOut',
+          overwrite: true,
+        });
+      };
       return () => {
+        gsap.killTweensOf(tl);
         go.current = () => {};
       };
-    };
-
-    mm.add(
-      {
-        // always true, so the journey is also built where it is not pinned (touch, narrow, reduced motion)
-        any: '(min-width: 0px)',
-        pinned: '(prefers-reduced-motion: no-preference)',
-        reduced: '(prefers-reduced-motion: reduce)',
-      },
-      (ctx) => {
-        const { pinned, reduced } = ctx.conditions as { pinned: boolean; reduced: boolean };
-        return build(pinned, reduced);
-      },
-    );
+    });
 
     return () => {
       mm.revert();
@@ -118,5 +66,5 @@ export function useJourney(root: RefObject<HTMLElement | null>) {
   }, [root]);
 
   const goTo = useCallback((i: number) => go.current(i), []);
-  return { stop, mode, goTo };
+  return { stop, mode: 'step' as const, goTo };
 }

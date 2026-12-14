@@ -9,11 +9,10 @@ import { Link } from 'react-router-dom';
 import GrowthNetwork, { type GrowthNetworkHandle } from '../components/network/GrowthNetwork';
 import ChapterIndex from '../components/portfolio/ChapterIndex';
 import FeaturedMiniCards from '../components/portfolio/FeaturedMiniCards';
-import Portrait from '../components/portfolio/Portrait';
+import { Cover, Delivery } from '../components/portfolio/Fieldwork';
 import ChapterRail from '../components/portfolio/ChapterRail';
 import CountUp from '../components/portfolio/CountUp';
 import WorkCarousel from '../components/portfolio/WorkCarousel';
-import Signature from '../components/portfolio/Signature';
 import VerticalIdentity from '../components/portfolio/VerticalIdentity';
 import {
   brands,
@@ -40,7 +39,7 @@ function ChapterHead({ id, title }: { id: string; title: string }) {
       <h2>
         <Split text={title} />
       </h2>
-      <button type="button" className="micro chapter__back" onClick={() => window.scrollTo({ top: 0 })}>
+      <button type="button" className="micro chapter__back" onClick={() => document.getElementById('network')?.scrollIntoView()}>
         ↑ Network
       </button>
       <span className="chapter__ghost" aria-hidden="true">
@@ -71,7 +70,15 @@ export default function Home({ introDone }: { introDone: boolean }) {
 
   return (
     <>
-      <div className="exhibit" id="top" ref={exhibit}>
+      <Cover />
+      <Link className="sport-result" to="/work/sportswear-retailer">
+        <span>Elganiny Sport <small>Egypt · Social media &amp; online store</small></span>
+        <span>+250% <small>Organic engagement</small></span>
+        <span>+70% <small>Sales growth</small></span>
+        <span>Read the case →</span>
+      </Link>
+      <Delivery />
+      <div className="exhibit" id="network" ref={exhibit}>
         <VerticalIdentity />
         <aside className="index-panel" aria-label="Portfolio index">
           <p className="micro index-panel__title">
@@ -97,48 +104,12 @@ export default function Home({ introDone }: { introDone: boolean }) {
       <ChapterRail />
       <div>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee__row">
-          {[0, 1].map((k) => (
-            <span key={k}>
-              E-commerce &amp; Stores <i /> Performance Marketing <i /> Creative Direction <i /> Conversion Systems <i />{' '}
-              {headlineProof.prefix}
-              {headlineProof.value}
-              {headlineProof.suffix} {headlineProof.label} <i /> Egypt / KSA / GCC <i />
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <section className="chapter chapter--intro" id="intro">
-        <div className="intro">
-          <div className="rv rv--scale">
-            <Portrait />
-          </div>
-          <div className="intro__text rv">
-            <p className="micro">
-              <span className="gold">01</span> / Intro · Selected work / {profile.year}
-            </p>
-            <h1>{profile.tagline}</h1>
-            <p className="lede">
-              <Rich text={profile.intro} />
-            </p>
-            <ul className="tags">
-              {profile.roles.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-            <p className="micro">Growth × Creative × Performance · {profile.markets}</p>
-            <Signature />
-          </div>
-        </div>
-      </section>
-
       <section className="chapter" id="work">
-        <ChapterHead id="work" title="Stores first. Six stories from the network." />
+        <ChapterHead id="work" title="Selected projects" />
         <p className="lede lede--narrow rv">
-          Most of the work is <mark className="hl">e-commerce</mark>: growing online stores on Salla, Zid and Shopify. The brands
-          below are examples of that practice — <mark className="hl">the discipline is the point</mark>, not the logo.
+          <Link className="gold" to="/work/sportswear-retailer">Elganiny Sport →</Link> · I led the online store build and managed social content.
+          Organic engagement grew 250%. Our work contributed to a 70% increase in sales.
+          {' '}<a href="https://www.linkedin.com/in/mohamedamanr/">Source: LinkedIn experience</a>
         </p>
         <div className="rv">
           <WorkCarousel items={featuredStories} />
@@ -151,7 +122,7 @@ export default function Home({ introDone }: { introDone: boolean }) {
       <ScrollBand rows={[['Stores', 'Media', 'Creative', 'Systems'], ['Salla', 'Zid', 'Shopify', 'WhatsApp']]} />
 
       <section className="chapter" id="impact">
-        <ChapterHead id="impact" title="Impact, stated carefully." />
+        <ChapterHead id="impact" title="Store sales across engagements" />
         <div className="proof">
           <p className="proof__figure">
             <CountUp value={headlineProof.value} prefix={headlineProof.prefix} suffix={headlineProof.suffix} />
@@ -213,7 +184,7 @@ export default function Home({ introDone }: { introDone: boolean }) {
       </section>
 
       <section className="chapter" id="expertise">
-        <ChapterHead id="expertise" title="Industries first. Then the work." />
+        <ChapterHead id="expertise" title="Work by industry" />
         <IndustryExplorer />
         <p className="micro capabilities__label">
           <span className="gold">Capabilities</span> — what runs across every industry
@@ -236,7 +207,7 @@ export default function Home({ introDone }: { introDone: boolean }) {
       </section>
 
       <section className="chapter" id="systems">
-        <ChapterHead id="systems" title="Systems & AI — ideas in progress." />
+        <ChapterHead id="systems" title="Tools for the sales team" />
         <p className="lede lede--narrow">
           Internal concepts and workflow architecture. Each is labelled for what it is: a concept, a prototype or a design still
           on paper.

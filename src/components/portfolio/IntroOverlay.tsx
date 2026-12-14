@@ -15,9 +15,9 @@ interface Dot {
   gold: boolean;
 }
 
-const GATHER = 1700;
-const HOLD = 900;
-const BURST = 800;
+const GATHER = 650;
+const HOLD = 270;
+const BURST = 480;
 const TOTAL = GATHER + HOLD + BURST;
 
 function loadImage(url: string) {
@@ -89,6 +89,7 @@ export default function IntroOverlay({ onDone }: { onDone(): void }) {
       setLeaving(true);
       setTimeout(() => done.current(), 450);
     };
+    const fallback = window.setTimeout(finish, 2000);
     const skip = () => finish();
     window.addEventListener('keydown', skip);
     window.addEventListener('pointerdown', skip);
@@ -201,6 +202,7 @@ export default function IntroOverlay({ onDone }: { onDone(): void }) {
     })();
 
     return () => {
+      clearTimeout(fallback);
       dead = true;
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', skip);

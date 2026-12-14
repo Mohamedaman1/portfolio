@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Career } from '../components/portfolio/Fieldwork';
 import CountUp from '../components/portfolio/CountUp';
 import Portrait from '../components/portfolio/Portrait';
 import Rich from '../components/portfolio/Rich';
@@ -39,9 +40,10 @@ export default function About() {
           <span className="gold">About</span> / {profile.name}
         </p>
         <h1 className="about__title">
-          <span>Not just ads.</span> <span className="gold">The system</span> <span>around them.</span>
+          Mohamed <span className="gold">Aman</span>
         </h1>
       </header>
+      <Career />
 
       <section className="about__split">
         <div className="about__portrait">
