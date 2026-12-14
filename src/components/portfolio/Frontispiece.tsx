@@ -42,8 +42,8 @@ export default function Frontispiece({ ar }: { ar: boolean }) {
           <Link to={ar ? '/ar/work' : '/work'}>
             {ar ? 'تصفّح المشاريع' : 'Selected work'} <span>{ar ? '←' : '→'}</span>
           </Link>
-          <a href="#reel">
-            {ar ? 'شاهد التحوّل' : 'Play the reel'} <span>↓</span>
+          <a href="#network">
+            {ar ? 'خريطة المشاريع' : 'Project map'} <span>↓</span>
           </a>
         </div>
       </div>
