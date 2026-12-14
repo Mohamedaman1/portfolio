@@ -1,53 +1,58 @@
-import { useMemo, useState } from 'react';
-import ProjectCard from '../components/portfolio/ProjectCard';
-import { categories, projects, type Category } from '../data/portfolio';
+import { Link, useSearchParams } from 'react-router-dom';
+import { categories, projects } from '../data/portfolio';
+import { cases, categoryNames, markets, projectTitle } from '../data/arabic';
 
-export default function WorkIndex() {
-  const [filter, setFilter] = useState<Category | 'All'>('All');
-  const [query, setQuery] = useState('');
-
-  const shown = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return projects.filter(
-      (p) =>
-        (filter === 'All' || p.category === filter) &&
-        (!q || [p.name, p.alias ?? '', p.summary, p.market, p.sector, p.role, p.status].join(' ').toLowerCase().includes(q)),
-    );
-  }, [filter, query]);
-
+export default function WorkIndex({ ar = false }: { ar?: boolean }) {
+  const [params, setParams] = useSearchParams();
+  const filter = categories.find((c) => c === params.get('category'));
+  const query = params.get('q') ?? '';
+  function update(key: string, value: string) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
+  const shown = projects.filter(
+    (p) =>
+      (!filter || p.category === filter) &&
+      [p.name, p.alias, p.summary, p.market, p.sector, p.role, p.status, ...cases[p.slug], markets[p.market]]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
   return (
-    <div className="page">
-      <header className="page__head">
-        <p className="micro">
-          <span className="gold">Work</span> / Directory
-        </p>
-        <h1>All work</h1>
-        <p className="lede lede--narrow">Brands, practices, case studies and internal concepts — every entry in the network.</p>
-      </header>
-      <div className="filters">
-        <div role="group" aria-label="Filter by category" className="filters__tabs">
-          {(['All', ...categories] as const).map((c) => (
-            <button key={c} type="button" className={`chip${filter === c ? ' is-active' : ''}`} aria-pressed={filter === c} onClick={() => setFilter(c)}>
-              {c}
-            </button>
-          ))}
-        </div>
-        <label className="search">
-          <span className="micro">Search</span>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Sector, market, service…" />
-        </label>
+    <div className="archive">
+      <h1>{ar ? 'المشاريع' : 'Work index'}</h1>
+      <div className="archive-tools">
+        <button aria-pressed={!filter} onClick={() => update('category', '')}>
+          {ar ? 'الكل' : 'All'}
+        </button>
+        {categories.map((c) => (
+          <button key={c} aria-pressed={filter === c} onClick={() => update('category', c)}>
+            {ar ? categoryNames[c] : c}
+          </button>
+        ))}
+        <input
+          aria-label={ar ? 'بحث' : 'Search'}
+          type="search"
+          value={query}
+          placeholder={ar ? 'ابحث في المشاريع' : 'Search projects'}
+          onChange={(e) => update('q', e.target.value)}
+        />
       </div>
-      <p className="micro" aria-live="polite">
-        {shown.length} {shown.length === 1 ? 'entry' : 'entries'}
+      <p aria-live="polite">
+        {shown.length} / {projects.length}
       </p>
-      {shown.length ? (
-        <div className="cards">
-          {shown.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </div>
-      ) : (
-        <p className="note">Nothing matches that search. Clear it or choose another category.</p>
+      {shown.map((p) => (
+        <Link className="archive-row" key={p.slug} to={(ar ? '/ar/work/' : '/work/') + p.slug}>
+          <strong>{projectTitle(p, ar)}</strong>
+          <span>{ar ? categoryNames[p.category] : p.category}</span>
+          <span>{ar ? markets[p.market] : p.market}</span>
+          <b>{ar ? '←' : '→'}</b>
+        </Link>
+      ))}
+      {!shown.length && (
+        <button onClick={() => setParams({})}>{ar ? 'مسح البحث والفلاتر' : 'Clear search and filters'}</button>
       )}
     </div>
   );
