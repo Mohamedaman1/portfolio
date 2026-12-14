@@ -11,7 +11,7 @@ export function Navigation({ ar }: { ar: boolean }) {
   const links = [
     ['/work', 'Work', 'المشاريع'],
     ['/#network', 'Project map', 'خريطة المشاريع'],
-    ['/#studio', 'Studio', 'الاستوديو'],
+    ['/#reel', 'Creative reel', 'الإعلانات'],
     ['/about', 'About', 'عنّي'],
     ['/contact', 'Contact', 'تواصل معي'],
   ];
@@ -22,7 +22,7 @@ export function Navigation({ ar }: { ar: boolean }) {
     <>
       <header className="edition-bar">
         <Link to={home || '/'} className="monogram" aria-label={ar ? 'الرئيسية' : 'Home'}>
-          MA<span>.</span>
+          <img src={signatureUrl} alt="Mohamed Aman" />
         </Link>
         <nav>
           {links.map(([to, en, arabic]) => (
@@ -37,7 +37,10 @@ export function Navigation({ ar }: { ar: boolean }) {
         <a href="/Mohamed-Aman-CV.pdf" download>
           {ar ? 'السيرة الذاتية' : 'Download CV'} ↓
         </a>
-        <button onClick={() => menu.current?.showModal()}>{ar ? 'القائمة' : 'Menu'} ☰</button>
+        <button onClick={() => menu.current?.showModal()}>
+          <span className="hamburger" aria-hidden="true" />
+          <span className="sr">{ar ? 'القائمة' : 'Menu'}</span>
+        </button>
       </header>
       <dialog className="edition-menu" ref={menu} aria-label={ar ? 'القائمة' : 'Menu'}>
         <button onClick={() => menu.current?.close()}>{ar ? 'إغلاق' : 'Close'} ×</button>

@@ -60,7 +60,7 @@ export const hubs: Hub[] = [
     id: 'about',
     label: 'Mohamed / About',
     summary:
-      'Growth strategist and marketing manager with **6+ years** across **Egypt, Saudi Arabia and the wider GCC**.',
+      'Marketing manager with **6+ years** across **Egypt, Saudi Arabia and the wider GCC**.',
   },
 ];
 
@@ -807,12 +807,12 @@ export const profile = {
   name: 'Mohamed Aman',
   edition: 'The Growth Edition',
   year: '2026',
-  roles: ['Growth Strategist', 'Marketing Manager', 'Performance Marketer / Media Buyer', 'Creative Direction', 'Conversion Systems'],
+  roles: ['Marketing Manager'],
   experience: '6+ years',
   markets: 'Egypt / KSA / GCC',
   tagline: 'Mohamed Aman, Marketing Manager',
   intro:
-    'Growth strategist and performance marketing lead connecting **acquisition**, **creative direction**, **commerce UX** and the operations behind every conversion.',
+    'Marketing manager connecting **acquisition**, **creative direction**, **commerce UX** and the operations behind every conversion.',
   aboutAngle: 'My work at Viral',
   contactLine: 'What are you selling?',
 };
@@ -1058,7 +1058,7 @@ export const journeyStops: JourneyStop[] = [
     fact: { value: profile.experience, label: 'in growth and marketing' },
     headline: 'One strategist behind it.',
     stat: { value: profile.experience, label: 'across Egypt, KSA and the GCC' },
-    points: ['Growth strategist', 'Marketing manager', 'Performance marketer and media buyer'],
+    points: ['Marketing manager', 'Campaign planning', 'Creative direction'],
     cta: { label: 'Meet Mohamed', to: '/#intro' },
   },
 ];
