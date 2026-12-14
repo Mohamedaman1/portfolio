@@ -1,141 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
-import { illustrationUrl, introPortraitUrl, portraitUrl, signatureUrl } from '../lib/portrait';
+import Frontispiece from '../components/portfolio/Frontispiece';
+import Filmstrip from '../components/portfolio/Filmstrip';
 import { Career, Delivery } from '../components/portfolio/Fieldwork';
 import IndustryExplorer from '../components/portfolio/IndustryExplorer';
 import Atlas from '../components/portfolio/Atlas';
 import { projectBySlug, projects } from '../data/portfolio';
 import { cases, markets, projectTitle } from '../data/arabic';
-
-function Signal() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const el = canvas.current!;
-    const ctx = el.getContext('2d');
-    if (!ctx) return;
-    let width = 0,
-      height = 0,
-      frame = 0;
-    let x = 0.5,
-      y = 0.5,
-      aimX = x,
-      aimY = y;
-    let visible = false;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const draw = (time: number) => {
-      const phase = motion.matches ? 0 : time * 0.00044;
-      x += (aimX - x) * 0.075;
-      y += (aimY - y) * 0.075;
-      ctx.clearRect(0, 0, width, height);
-      const count = width < 700 ? 24 : 40;
-      for (let line = 0; line < count; line++) {
-        const k = line / count;
-        ctx.beginPath();
-        for (let u = 0; u <= 1.01; u += 0.009) {
-          const distance = Math.abs(u - 0.5);
-          const bend = Math.sin(distance * 10 + phase + k * 2.4);
-          const pull = Math.exp(-45 * (x - u) ** 2) * (y - 0.5);
-          const v = 0.49 + bend * 0.19 + (k - 0.5) * (0.54 + 0.24 * Math.cos(u * 10 - phase)) + pull * 0.56;
-          ctx.lineTo(u * width, v * height);
-        }
-        ctx.strokeStyle = 'rgba(222,183,117,' + (0.2 + 0.6 * (1 - k)) + ')';
-        ctx.lineWidth = 0.85;
-        ctx.stroke();
-      }
-      if (visible && !motion.matches) frame = requestAnimationFrame(draw);
-    };
-    const restart = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(draw);
-    };
-    const resize = new ResizeObserver(() => {
-      width = el.clientWidth;
-      height = el.clientHeight;
-      const scale = Math.min(devicePixelRatio, 2);
-      el.width = width * scale;
-      el.height = height * scale;
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      restart();
-    });
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      restart();
-    });
-    const move = (event: PointerEvent) => {
-      const box = el.getBoundingClientRect();
-      aimX = (event.clientX - box.left) / width;
-      aimY = (event.clientY - box.top) / height;
-    };
-    const parent = el.parentElement!;
-    parent.addEventListener('pointermove', move);
-    motion.addEventListener('change', restart);
-    observer.observe(el);
-    resize.observe(el);
-    return () => {
-      parent.removeEventListener('pointermove', move);
-      motion.removeEventListener('change', restart);
-      observer.disconnect();
-      resize.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-  return <canvas ref={canvas} aria-hidden="true" className="signal" />;
-}
-
-function Masthead({ ar }: { ar: boolean }) {
-  const [photo, setPhoto] = useState(0);
-  const portraits = [introPortraitUrl, portraitUrl, illustrationUrl];
-  return (
-    <section id="intro" className="mast">
-      <h1>
-        <span>{ar ? 'محمد' : 'MOHAMED'}</span> <span>{ar ? 'أمان' : 'AMAN'}</span>
-      </h1>
-      <div className="plate">
-        <Signal />
-        <button
-          className="negative"
-          onClick={() => setPhoto((photo + 1) % portraits.length)}
-          aria-label={ar ? 'تغيير الصورة' : 'Switch portrait'}
-        >
-          <img key={photo} alt="" src={portraits[photo]} fetchPriority="high" />
-          <img className="autograph" src={signatureUrl} alt="" />
-        </button>
-        <div className="byline">
-          <p>
-            {ar ? 'مدير تسويق' : 'Marketing Manager'}
-            <br />
-            {ar ? 'وخبير إعلانات رقمية' : '& Media Buyer'}
-          </p>
-          <small>{ar ? 'مصر · السعودية · الإمارات' : 'Egypt / Saudi Arabia / UAE'}</small>
-        </div>
-        <div className="pitch">
-          <p>
-            {ar
-              ? 'أتابع الإعلان من أول لقطة حتى اتصال المندوب لتسليم الطلب.'
-              : 'I follow an ad from its opening frame to the courier’s last call.'}
-          </p>
-          <Link to={ar ? '/ar/work' : '/work'}>{ar ? 'استكشف أعمالي ←' : 'Explore my work →'}</Link>
-        </div>
-      </div>
-      <nav className="strip">
-        {[
-          ['network', 'Project map', 'خريطة المشاريع'],
-          ['work', 'Selected work', 'أعمال مختارة'],
-          ['studio', 'Creative studio', 'استوديو الإعلان'],
-          ['delivery', 'Order economics', 'تكلفة الطلب'],
-          ['expertise', 'Industries', 'القطاعات'],
-          ['about', 'Experience', 'الخبرة'],
-        ].map(([id, en, arabic]) => (
-          <a key={id} href={'#' + id}>
-            {ar ? arabic : en}
-            <span>↓</span>
-          </a>
-        ))}
-      </nav>
-    </section>
-  );
-}
 
 function Studio({ ar }: { ar: boolean }) {
   const [variant, setVariant] = useState(0);
@@ -182,7 +54,7 @@ function Studio({ ar }: { ar: boolean }) {
     <section className="studio spread" id="studio" ref={stage}>
       <div>
         <small>{ar ? 'تجربة تصميم مستقلة' : 'Independent design study'}</small>
-        <h2>{ar ? 'من الكتالوج إلى الإعلان' : 'One shot. Two reads.'}</h2>
+        <h2>{ar ? 'ثلاث أفكار لحذاء واحد' : 'One shoe, three directions.'}</h2>
         <p>
           {ar
             ? 'في الكتالوج، العين بتدور على شكل الحذاء. في الإعلان، عايزك تتخيّل أول خطوة. اسحب الفاصل وشوف إزاي الكادر والكلمة بيغيّروا نفس الصورة.'
@@ -297,19 +169,20 @@ export default function Home({ ar = false, introDone }: { ar?: boolean; introDon
       const scope = root.current!;
       const select = gsap.utils.selector(scope);
       const mast = select('.mast')[0];
-      gsap.from(select('.mast h1 span'), { yPercent: 110, stagger: 0.09, duration: 0.7, ease: 'power4.out' });
-      gsap.from(select('.negative'), { opacity: 0, scale: 0.93, duration: 0.65 });
-      gsap.to(select('.mast h1'), {
-        scale: 0.74,
+      gsap.from(select('.hero-name > *'), {
         opacity: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: mast, start: 'top top', end: '30% top', scrub: 0.3 },
+        y: 22,
+        stagger: 0.07,
+        duration: 0.72,
+        ease: 'power3.out',
       });
-      gsap.to(select('.negative'), {
-        yPercent: 16,
-        ease: 'none',
-        scrollTrigger: { trigger: mast, start: 'top top', end: 'bottom top', scrub: 0.35 },
+      gsap.from(select('.hero-art'), { opacity: 0, duration: 0.75 });
+      const exit = gsap.timeline({
+        scrollTrigger: { trigger: mast, start: 'top top', end: 'bottom top', scrub: 0.24 },
       });
+      exit
+        .to(select('.hero-name'), { yPercent: -24, opacity: 0, ease: 'none' }, 0)
+        .to(select('.hero-art'), { yPercent: 18, scale: 1.22, ease: 'none' }, 0);
       gsap.fromTo(
         select('.ticker div'),
         { xPercent: ar ? -48 : -4 },
@@ -339,10 +212,11 @@ export default function Home({ ar = false, introDone }: { ar?: boolean; introDon
   }, [introDone, ar]);
   return (
     <div className="edition" ref={root}>
-      <Masthead ar={ar} />
-      <Atlas ar={ar} active={introDone} />
-      <Selection ar={ar} />
+      <Frontispiece ar={ar} />
+      <Filmstrip ar={ar} />
       <Studio ar={ar} />
+      <Selection ar={ar} />
+      <Atlas ar={ar} active={introDone} />
       <section id="impact" className="total">
         <bdi>$2M+</bdi>
         <Link to={(ar ? '/ar' : '') + '/work/three-brands-one-growth-discipline'}>
