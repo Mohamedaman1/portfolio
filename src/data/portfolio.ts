@@ -60,7 +60,7 @@ export const hubs: Hub[] = [
     id: 'about',
     label: 'Mohamed / About',
     summary:
-      'Growth strategist and marketing manager with **7+ years** across **Egypt, Saudi Arabia and the wider GCC**.',
+      'Growth strategist and marketing manager with **6+ years** across **Egypt, Saudi Arabia and the wider GCC**.',
   },
 ];
 
@@ -160,11 +160,11 @@ export const projects: Project[] = [
     summary:
       'Performance marketing and luxury creative direction for a premium Saudi wig brand, including the 11/11 art campaign and a Zid storefront shaped around a mobile hero and a WhatsApp conversion path.',
     challenge:
-      'A premium product needs paid media, visuals and the storefront to tell the same story — on a phone, in seconds, with a clear next step.',
+      'On a small screen the WhatsApp shortcut competed with the purchase controls. A shopper who already knew her length needed a clear route to checkout, while another might need a seller to help her choose.',
     approach: [
       'Plan and manage paid social around the brand’s premium positioning.',
       'Direct luxury campaign creative, including the 11/11 art campaign.',
-      'Shape the Zid storefront: mobile hero, product journey and WhatsApp conversion UX.',
+      'Keep the native Zid purchase button and position a separate Arabic WhatsApp prompt within thumb reach. Check that it clears the navigation and cart.',
     ],
     deliverables: [
       'Paid social campaign management',
@@ -193,7 +193,7 @@ export const projects: Project[] = [
       'Keep acquisition and the storefront moving together: creative that earns the click, and a store structure that is easy to browse and easy to find.',
     approach: [
       'Run paid social with creative built for the brand’s audience.',
-      'Direct storefront theme and UX decisions across Salla and Shopify.',
+      'Group wigs by base construction. Give shoppers length, colour and density filters, then show customer photos on the product page.',
       'Improve URL structure with search visibility in mind.',
     ],
     deliverables: [
@@ -220,10 +220,10 @@ export const projects: Project[] = [
     summary:
       'Performance marketing and premium visuals for a Saudi wig brand, with Salla store, cart and product-page UX work and structured reporting.',
     challenge:
-      'Give a premium catalogue a calm, credible buying experience and a reporting rhythm the team can act on.',
+      'A customer shopping for an event needs to know whether the order can arrive in her city in time. A national delivery estimate hid the difference between Riyadh and other cities.',
     approach: [
       'Manage paid media with premium visual standards.',
-      'Refine the Salla store, cart and product-page experience.',
+      'Separate Riyadh delivery timing from the rest of Saudi Arabia beside the buy button. Keep product photography visible on narrow screens and remove links that interrupt selection.',
       'Report on performance in a consistent, decision-ready format.',
     ],
     deliverables: [
@@ -323,8 +323,8 @@ export const projects: Project[] = [
   /* ───────────── Retail & services ───────────── */
   {
     slug: 'sportswear-retailer',
-    alias: 'Sportswear retailer',
-    name: 'Sportswear Retailer',
+    alias: 'Elganiny Sport',
+    name: 'Elganiny Sport',
     kind: 'brand',
     category: 'Retail & Services',
     hubs: ['retail', 'performance', 'creative'],
@@ -332,17 +332,17 @@ export const projects: Project[] = [
     sector: 'Sportswear retail',
     role: 'Ads, sportswear creative and content, visual merchandising',
     status: 'Live professional engagement',
-    summary: 'Advertising, sportswear creative and content, and visual merchandising for an Egyptian sportswear retailer.',
-    challenge: 'Connect what shoppers see in ads with what they find on the shelf.',
+    summary: 'Since August 2023 I have managed social media for Elganiny Sport in Tanta and led development of its online store.',
+    challenge: 'A shopper could spot a tracksuit in a post. How could they find the same cut and colour again when they were ready to buy?',
     approach: [
-      'Manage advertising for the retail offer.',
-      'Produce sportswear creative and content.',
-      'Advise on visual merchandising.',
+      'Plan each channel around the product details shoppers need to compare.',
+      'Show the available colours and styling options from the same product shoot.',
+      'Lead the store build so the team could sell online alongside the physical shop.',
     ],
-    deliverables: ['Ad campaigns', 'Sportswear creative and content', 'Visual merchandising direction'],
+    deliverables: ['Channel plans', 'Product creative', 'Online store development leadership'],
     skills: ['content-strategy', 'visual-merchandising'],
     accent: NEUTRAL,
-    outcomes: ['Product presentation in multiple colours and styles from the assets available'],
+    outcomes: ['Organic engagement increased by 250%. The work contributed to a 70% increase in sales. Source: my LinkedIn experience entry. The comparison period is unspecified.'],
   },
   {
     slug: 'pharmacy-launch',
@@ -808,13 +808,13 @@ export const profile = {
   edition: 'The Growth Edition',
   year: '2026',
   roles: ['Growth Strategist', 'Marketing Manager', 'Performance Marketer / Media Buyer', 'Creative Direction', 'Conversion Systems'],
-  experience: '7+ years',
+  experience: '6+ years',
   markets: 'Egypt / KSA / GCC',
-  tagline: 'Where strategy meets impact.',
+  tagline: 'Mohamed Aman, Marketing Manager',
   intro:
     'Growth strategist and performance marketing lead connecting **acquisition**, **creative direction**, **commerce UX** and the operations behind every conversion.',
-  aboutAngle: 'Not just ads. The system around them.',
-  contactLine: 'The next growth story could be yours.',
+  aboutAngle: 'My work at Viral',
+  contactLine: 'What are you selling?',
 };
 
 /**
@@ -990,6 +990,7 @@ export const aboutCopy = {
  */
 export const contactLinks: { label: string; value: string; href: string }[] = [
   { label: 'WhatsApp', value: '+20 127 154 3918', href: 'https://wa.me/201271543918' },
+  { label: 'Email', value: 'prmohamedaman@gmail.com', href: 'mailto:prmohamedaman@gmail.com' },
   { label: 'LinkedIn', value: 'linkedin.com/in/mohamedamanr', href: 'https://www.linkedin.com/in/mohamedamanr/' },
 ];
 

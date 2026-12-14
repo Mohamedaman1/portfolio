@@ -7,6 +7,7 @@ import { useScrollFx } from './lib/useScrollFx';
 import Cursor from './components/portfolio/Cursor';
 import PortfolioHeader from './components/portfolio/PortfolioHeader';
 import SiteFooter from './components/portfolio/SiteFooter';
+import { Arabic } from './components/portfolio/Fieldwork';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Home from './pages/Home';
@@ -17,6 +18,7 @@ import WorkIndex from './pages/WorkIndex';
 
 const TITLES: Record<string, string> = {
   '/': 'Mohamed Aman — The Growth Edition',
+  '/ar': 'محمد أمان | مدير تسويق',
   '/work': 'Work — Mohamed Aman',
   '/about': 'About — Mohamed Aman',
   '/contact': 'Contact — Mohamed Aman',
@@ -87,6 +89,7 @@ export default function App() {
       <main id="main" ref={main}>
         <Routes>
           <Route path="/" element={<Home introDone={!intro} />} />
+          <Route path="/ar" element={<Arabic />} />
           <Route path="/work" element={<WorkIndex />} />
           <Route path="/work/:slug" element={<WorkDetail />} />
           <Route path="/about" element={<About />} />

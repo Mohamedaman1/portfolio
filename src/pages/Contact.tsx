@@ -11,12 +11,9 @@ export default function Contact() {
           <span className="gold">Contact</span> / {profile.markets}
         </p>
         <h1 className="contact__title">
-          <span>The next</span> <span>growth story</span> <span className="gold">could be yours.</span>
+          Talk to <span className="gold">Mohamed</span>
         </h1>
-        <p className="lede lede--narrow">
-          <mark className="hl">One message</mark> is all it takes to start. Pick what you need and the first line is{' '}
-          <mark className="hl">written for you</mark>.
-        </p>
+        <p className="lede"><a href="mailto:prmohamedaman@gmail.com">prmohamedaman@gmail.com</a></p>
         {(candidUrl || illustrationUrl) && (
           <div className="contact__faces" aria-label="Mohamed Aman">
             {illustrationUrl && (

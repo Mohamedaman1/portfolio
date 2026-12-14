@@ -43,7 +43,8 @@ ${privacySections
 
 page('privacy', 'Privacy policy — Mohamed Aman', privacyHtml);
 page('work', 'Work — Mohamed Aman');
+page('ar', 'محمد أمان | مدير تسويق');
 page('about', 'About — Mohamed Aman');
 page('contact', 'Contact — Mohamed Aman');
 for (const p of projects) page(`work/${p.slug}`, `${p.name} — Mohamed Aman`);
-console.log(`prerendered ${5 + projects.length} routes`);
+console.log(`prerendered ${6 + projects.length} routes`);
