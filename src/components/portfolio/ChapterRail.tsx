@@ -40,7 +40,7 @@ export default function ChapterRail() {
     if (i < 0) window.scrollTo({ top: 0 });
     else document.getElementById(chapters[i].id)?.scrollIntoView();
   };
-  const visible = active > 0;
+  const visible = active >= 0;
   const c = chapters[Math.max(0, active)];
 
   return (

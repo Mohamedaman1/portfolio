@@ -106,7 +106,7 @@ const GrowthNetwork = forwardRef<GrowthNetworkHandle, Props>(function GrowthNetw
     onSelect(null);
     if (dir > 0 && stop >= total) {
       if (mode === 'scroll') goTo(total + 1.05);
-      else document.getElementById('work')?.scrollIntoView();
+      else document.getElementById('intro')?.scrollIntoView();
     } else goTo(stop + dir);
   };
   const stepper = (className: string) => (
@@ -215,8 +215,8 @@ const GrowthNetwork = forwardRef<GrowthNetworkHandle, Props>(function GrowthNetw
             <span className="network__hint-line" aria-hidden="true" /> Scroll to travel the network
           </p>
         ) : (
-          <a className="network__skip micro" href="#work">
-            Selected work ↓
+          <a className="network__skip micro" href="#intro">
+            Skip to the page ↓
           </a>
         )}
       </div>

@@ -1,44 +1,68 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { industries, projectBySlug } from '../../data/portfolio';
-import { cases, projectTitle } from '../../data/arabic';
 import Rich from './Rich';
 
-const labels: Record<string, string> = {
-  beauty: 'الجمال والشعر الطبيعي',
-  fashion: 'الأزياء والحقائب والأحذية',
-  sportswear: 'الملابس الرياضية',
-  healthcare: 'الصحة والعلاج الطبيعي',
-  pharmacy: 'الصيدليات والتجزئة',
-  family: 'الأنشطة العائلية',
-  hospitality: 'المطاعم والضيافة',
-  services: 'الخدمات المحلية',
-  internal: 'الأنظمة والأتمتة',
-};
+const pad = (n: number) => String(n).padStart(2, '0');
 
-export default function IndustryExplorer({ ar }: { ar: boolean }) {
+/** Industries first: pick a sector to see the problem it brings and the work done there. */
+export default function IndustryExplorer() {
+  const [active, setActive] = useState(industries[0].id);
+  const ind = industries.find((i) => i.id === active)!;
+  const at = industries.indexOf(ind);
+
   return (
-    <section className="sectors" id="expertise">
-      <h2>{ar ? 'حسب القطاع' : 'By industry'}</h2>
-      {industries.map((ind) => {
-        const links = ind.links.map((slug) => projectBySlug.get(slug)!);
-        return (
-          <details key={ind.id} name="sectors">
-            <summary>{ar ? labels[ind.id] : ind.name}</summary>
-            <div>
-              <p>{ar ? cases[ind.links[0]][1] : <Rich text={ind.challenge} />}</p>
-              {!ar && <p>{ind.work.join(' · ')}</p>}
-              {ar && <p>{cases[ind.links[0]][2]}</p>}
-              <nav>
-                {links.map((p) => (
-                  <Link key={p.slug} to={(ar ? '/ar/work/' : '/work/') + p.slug}>
-                    {projectTitle(p, ar)} {ar ? '←' : '→'}
-                  </Link>
-                ))}
-              </nav>
-            </div>
-          </details>
-        );
-      })}
-    </section>
+    <div className="industries">
+      <div className="industries__list" role="tablist" aria-label="Industries">
+        {industries.map((i, n) => (
+          <button
+            key={i.id}
+            type="button"
+            role="tab"
+            id={`ind-tab-${i.id}`}
+            aria-selected={i.id === active}
+            aria-controls="ind-panel"
+            className={`industry${i.id === active ? ' is-active' : ''}`}
+            onClick={() => setActive(i.id)}
+          >
+            <span className="industry__n">{pad(n + 1)}</span>
+            <span className="industry__name">{i.name}</span>
+            <span className="industry__market">{i.market}</span>
+          </button>
+        ))}
+      </div>
+      <div className="industries__panel" id="ind-panel" role="tabpanel" aria-labelledby={`ind-tab-${ind.id}`} key={ind.id}>
+        <p className="micro">
+          <span className="gold">{pad(at + 1)}</span> / {pad(industries.length)} · {ind.market}
+        </p>
+        <h3>{ind.name}</h3>
+        <p className="industries__label micro">The challenge</p>
+        <p className="industries__challenge">
+          <Rich text={ind.challenge} />
+        </p>
+        <p className="industries__label micro">The work</p>
+        <ul className="industries__work">
+          {ind.work.map((w, n) => (
+            <li key={w} style={{ ['--i' as string]: n }}>
+              {w}
+            </li>
+          ))}
+        </ul>
+        {ind.note && <p className="note">{ind.note}</p>}
+        <div className="industries__links">
+          {ind.links.map((slug) => {
+            const p = projectBySlug.get(slug);
+            if (!p) return null;
+            return (
+              <Link key={slug} to={`/work/${slug}`} className="industries__link">
+                <span className="micro">{p.kind === 'story' ? 'Case study' : p.status}</span>
+                <span>{p.alias ?? p.name}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </div>
   );
 }

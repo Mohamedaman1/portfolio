@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
-import { Navigation, Endnote } from './components/portfolio/Frame';
+import IndexOverlay from './components/portfolio/IndexOverlay';
 import IntroOverlay from './components/portfolio/IntroOverlay';
 import { useScrollReveal } from './lib/useScrollReveal';
 import { useScrollFx } from './lib/useScrollFx';
 import Cursor from './components/portfolio/Cursor';
-import { ArabicAbout, ArabicCase, ArabicContact, ArabicPrivacy } from './pages/Arabic';
+import PortfolioHeader from './components/portfolio/PortfolioHeader';
+import SiteFooter from './components/portfolio/SiteFooter';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Home from './pages/Home';
@@ -16,11 +17,6 @@ import WorkIndex from './pages/WorkIndex';
 
 const TITLES: Record<string, string> = {
   '/': 'Mohamed Aman — The Growth Edition',
-  '/ar/work': 'المشاريع | محمد أمان',
-  '/ar/about': 'عن محمد أمان',
-  '/ar/contact': 'تواصل مع محمد أمان',
-  '/ar/privacy': 'الخصوصية | محمد أمان',
-  '/ar': 'محمد أمان | مدير تسويق',
   '/work': 'Work — Mohamed Aman',
   '/about': 'About — Mohamed Aman',
   '/contact': 'Contact — Mohamed Aman',
@@ -32,8 +28,7 @@ function ScrollManager() {
   const { pathname, hash } = useLocation();
   const type = useNavigationType();
   useEffect(() => {
-    const key = pathname.replace(/\/$/, '') || '/';
-    if (TITLES[key]) document.title = TITLES[key];
+    if (TITLES[pathname]) document.title = TITLES[pathname];
     if (hash) {
       const id = decodeURIComponent(hash.slice(1));
       requestAnimationFrame(() => {
@@ -41,19 +36,16 @@ function ScrollManager() {
         else document.getElementById(id)?.scrollIntoView();
       });
     } else if (type !== 'POP') {
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
     }
   }, [pathname, hash, type]);
   return null;
 }
 
 export default function App() {
+  const [indexOpen, setIndexOpen] = useState(false);
   const { pathname, hash } = useLocation();
-  const ar = /^\/ar(\/|$)/.test(pathname);
-  useEffect(() => {
-    document.documentElement.lang = ar ? 'ar' : 'en';
-    document.documentElement.dir = ar ? 'rtl' : 'ltr';
-  }, [ar]);
+  useEffect(() => setIndexOpen(false), [pathname, hash]);
   useScrollReveal(pathname);
   const main = useRef<HTMLElement>(null);
   useScrollFx(main, pathname);
@@ -62,7 +54,7 @@ export default function App() {
   const [intro, setIntro] = useState(() => {
     try {
       return (
-        (pathname === '/' || /^\/ar\/?$/.test(pathname)) &&
+        pathname === '/' &&
         !hash &&
         !sessionStorage.getItem('ma-intro') &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -81,25 +73,20 @@ export default function App() {
   }, []);
 
   return (
-    <div id="top" dir={ar ? 'rtl' : 'ltr'} lang={ar ? 'ar' : 'en'}>
+    <>
       <a className="skip" href="#main">
-        {ar ? 'انتقل للمحتوى' : 'Skip to content'}
+        Skip to content
       </a>
-      {intro && <IntroOverlay ar={ar} onDone={endIntro} />}
+      {intro && <IntroOverlay onDone={endIntro} />}
       <ScrollManager />
-      <Navigation ar={ar} />
+      <PortfolioHeader indexOpen={indexOpen} onToggleIndex={() => setIndexOpen((v) => !v)} />
+      <IndexOverlay open={indexOpen} onClose={() => setIndexOpen(false)} />
       <Cursor />
       {/* a gold sweep marks each page change */}
       <div className="wipe" key={pathname} aria-hidden="true" />
       <main id="main" ref={main}>
         <Routes>
           <Route path="/" element={<Home introDone={!intro} />} />
-          <Route path="/ar" element={<Home ar introDone={!intro} />} />
-          <Route path="/ar/work" element={<WorkIndex ar />} />
-          <Route path="/ar/work/:slug" element={<ArabicCase />} />
-          <Route path="/ar/about" element={<ArabicAbout />} />
-          <Route path="/ar/contact" element={<ArabicContact />} />
-          <Route path="/ar/privacy" element={<ArabicPrivacy />} />
           <Route path="/work" element={<WorkIndex />} />
           <Route path="/work/:slug" element={<WorkDetail />} />
           <Route path="/about" element={<About />} />
@@ -108,7 +95,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <Endnote ar={ar} />
-    </div>
+      <SiteFooter />
+    </>
   );
 }
