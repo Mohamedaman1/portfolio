@@ -9,11 +9,6 @@ import '@fontsource/jetbrains-mono/600.css';
 import '@fontsource/mrs-saint-delafield';
 import './styles/tokens.css';
 import './styles/app.css';
-import '@fontsource-variable/cairo';
-import './components/portfolio/fieldwork.css';
-import '@fontsource-variable/bodoni-moda';
-import './styles/edition.css';
-import './styles/cinema.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

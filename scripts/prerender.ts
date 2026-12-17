@@ -5,7 +5,6 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { cases } from '../src/data/arabic';
 import { contactLinks, projects } from '../src/data/portfolio';
 import { PRIVACY_UPDATED, privacySections } from '../src/data/privacy';
 
@@ -21,7 +20,6 @@ function page(route: string, title: string, bodyHtml?: string) {
     .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${SITE}/${route}/" />`)
     .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${SITE}/${route}/" />`)
     .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${esc(title)}" />`);
-  if (route.startsWith('ar')) html = html.replace('lang="en"', 'lang="ar" dir="rtl"');
   if (bodyHtml) html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
   const dir = join(dist, route);
   mkdirSync(dir, { recursive: true });
@@ -45,13 +43,7 @@ ${privacySections
 
 page('privacy', 'Privacy policy — Mohamed Aman', privacyHtml);
 page('work', 'Work — Mohamed Aman');
-page('ar/work', 'المشاريع | محمد أمان');
-page('ar/about', 'عن محمد أمان');
-page('ar/contact', 'تواصل مع محمد أمان');
-page('ar/privacy', 'الخصوصية | محمد أمان');
-for (const p of projects) page('ar/work/' + p.slug, cases[p.slug][0] + ' | محمد أمان');
-page('ar', 'محمد أمان | مدير تسويق');
 page('about', 'About — Mohamed Aman');
 page('contact', 'Contact — Mohamed Aman');
 for (const p of projects) page(`work/${p.slug}`, `${p.name} — Mohamed Aman`);
-console.log(`prerendered ${10 + 2 * projects.length} routes`);
+console.log(`prerendered ${5 + projects.length} routes`);

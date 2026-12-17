@@ -141,6 +141,18 @@ export default function WorkDetail() {
         </section>
       </div>
 
+      <section className="case__gallery" aria-label="Deliverables">
+        <h2>Deliverables</h2>
+        <div className="gallery">
+          {p.deliverables.slice(0, 3).map((d, n) => (
+            <figure key={d}>
+              <ProjectArt project={{ ...p, slug: `${p.slug}-${n}` }} label={`${String(n + 1).padStart(2, '0')} · ${d}`} />
+              <figcaption className="micro">{d}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       {related.length > 0 && (
         <section className="case__related">
           <h2>Related</h2>

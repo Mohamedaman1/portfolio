@@ -15,9 +15,9 @@ interface Dot {
   gold: boolean;
 }
 
-const GATHER = 650;
-const HOLD = 270;
-const BURST = 480;
+const GATHER = 1700;
+const HOLD = 900;
+const BURST = 800;
 const TOTAL = GATHER + HOLD + BURST;
 
 function loadImage(url: string) {
@@ -68,7 +68,7 @@ async function sampleFigure(cols: number): Promise<{ cols: number; rows: number;
  * Opening sequence: scattered network dots gather into Mohamed's portrait (or the MA monogram
  * until the photo is added), hold, then burst outward as the site opens. Any click or key skips it.
  */
-export default function IntroOverlay({ onDone, ar }: { onDone(): void; ar: boolean }) {
+export default function IntroOverlay({ onDone }: { onDone(): void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
   const [leaving, setLeaving] = useState(false);
@@ -89,7 +89,6 @@ export default function IntroOverlay({ onDone, ar }: { onDone(): void; ar: boole
       setLeaving(true);
       setTimeout(() => done.current(), 450);
     };
-    const fallback = window.setTimeout(finish, 2000);
     const skip = () => finish();
     window.addEventListener('keydown', skip);
     window.addEventListener('pointerdown', skip);
@@ -202,7 +201,6 @@ export default function IntroOverlay({ onDone, ar }: { onDone(): void; ar: boole
     })();
 
     return () => {
-      clearTimeout(fallback);
       dead = true;
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', skip);
@@ -219,12 +217,12 @@ export default function IntroOverlay({ onDone, ar }: { onDone(): void; ar: boole
       </div>
       <div className="intro-overlay__bar">
         <p className="micro">
-          {ar ? 'محمد أمان' : profile.name}
+          {profile.name} <span aria-hidden="true">/</span> {profile.edition}
         </p>
         <p className="micro intro-overlay__count" aria-hidden="true">
-          <span ref={countRef}>000</span> — {ar ? 'تكوين الشبكة' : 'Assembling the network'}
+          <span ref={countRef}>000</span> — Assembling the network
         </p>
-        <p className="micro intro-overlay__skip">{ar ? 'اضغط للتخطي' : 'Click or press any key to skip'}</p>
+        <p className="micro intro-overlay__skip">Click or press any key to skip</p>
       </div>
     </div>
   );
